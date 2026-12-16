@@ -344,10 +344,10 @@ const X=[["E1","Water","c",140.1,10.4,">10","<0.3125","3.05",64.7,"Ascorbic acid
 ["E3","80% ethanol","c",207.6,8.0,"1.44","<0.3125","0.92",76.6,"Highest TPC, strongest reducing power and strongest DPP-IV inhibition. Leading candidate for future work."],
 ["E4","50% ethanol","c",183.7,5.7,"0.82","0.53","1.56",63.7,"Second-highest TPC and the best conventional DPPH value."],
 ["E5","n-Butanol","c",27.7,23.8,">10","1.47",">10",null,"Highest TFC yet almost inactive in DPPH and FRAP. Activity follows TPC, not TFC."],
-["E6","DES1 · urea, 30% water","d",180.6,11.4,"0.48","0.77","1.35",20.6,"Highest flavonoid yield of the four DES. More phenolics than its 50% water partner, DES2."],
-["E7","DES2 · urea, 50% water","d",148.0,8.5,"0.57","1.35","0.99",null,"More water, less flavonoid. Not profiled by LC-MS."],
-["E8","DES3 · glycerol, 30% water","d",212.7,10.6,"<0.3125","1.42","0.81",21.4,"Most active DES in DPPH and FRAP. DES candidate for future work."],
-["E9","DES4 · glycerol, 50% water","d",207.4,7.6,"0.58","0.88","0.86",null,"Not profiled by LC-MS. Irregular DPPH curve."]];
+["E6","DES1 · urea, 30% water","d",180.6,11.4,"0.48","0.77","2.71",20.6,"Highest flavonoid yield of the four DES. More phenolics than its 50% water partner, DES2."],
+["E7","DES2 · urea, 50% water","d",148.0,8.5,"0.57","1.35","1.98",null,"More water, less flavonoid. Not profiled by LC-MS."],
+["E8","DES3 · glycerol, 30% water","d",212.7,10.6,"<0.3125","1.42","1.63",21.4,"Most active DES in DPPH and FRAP. DES candidate for future work."],
+["E9","DES4 · glycerol, 50% water","d",207.4,7.6,"0.58","0.88","1.72",null,"Not profiled by LC-MS. Irregular DPPH curve."]];
 const tile=(label,val,unit,max)=>`<div class="tile"><small>${label}</small><b class="num">${val==null?"n.d.":val}</b> <span class="mute" style="font-size:.82rem">${val==null?"":unit}</span>${max?`<div class="bar"><i style="width:${typeof val=="number"?Math.min(100,val/max*100):0}%"></i></div>`:""}</div>`;
 const press=(sel,b)=>$$(sel+" button").forEach(x=>x.setAttribute("aria-pressed",x==b));
 /* ================= 02 mix ================= */
@@ -388,7 +388,7 @@ bars("#pim",[["Chemistry-informed",.63,css("--amber"),"0.63"],["Without interfer
 /* ================= 06 extracts ================= */
 function pickX(i){const e=X[i],u=e[2]=="c"?"extract":"leaf"; $$("#xchips button").forEach((b,k)=>b.setAttribute("aria-pressed",k==i));
   $("#xgrid").innerHTML=tile("Total phenolics",e[3],"mg GAE/g "+u,215)+tile("Total flavonoids",e[4],"mg RE/g "+u,24)+tile("DPPH IC50",e[5],"mg/mL")+tile("ABTS IC50",e[6],"mg/mL")+tile("FRAP EC50",e[7],"mg/mL")+tile("DPP-IV inhibition",e[8]==null?"not tested":e[8],e[8]==null?"":"%",e[8]==null?0:100);
-  $("#xnote").textContent=e[9]+(e[2]=="d"?" DES phenolics are after subtraction of each DES blank; DPPH values are indicative because of matrix interference.":"")}
+  $("#xnote").textContent=e[9]+(e[2]=="d"?" DES phenolics are after subtraction of each DES blank; DPPH values are indicative because of matrix interference; FRAP was run at 0.625–20 mg leaf/mL.":"")}
 $("#xchips").innerHTML=X.map((e,i)=>`<button class="${e[2]}" aria-pressed="false" onclick="pickX(${i})">${e[0]} · ${e[1]}</button>`).join(""); pickX(2);
 /* ================= behind the results ================= */
 (function(){
